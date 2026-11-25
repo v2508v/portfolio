@@ -391,4 +391,52 @@ a { color: inherit; text-decoration: none; }
      text-transform: uppercase;
    }
 
-   
+      /* LANGUAGE START PAGE */
+   .splash {
+     position: fixed;
+     inset: 0;
+     z-index: 100;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     gap: 24px;
+     text-align: center;
+     background: rgba(5, 5, 5, 0.6);
+     backdrop-filter: blur(18px);
+     -webkit-backdrop-filter: blur(18px);
+     transition: opacity 0.8s ease, visibility 0.8s ease;
+   }
+   .splash.hidden { opacity: 0; visibility: hidden; }
+   .splash-logo { font-size: 1rem; letter-spacing: 0.3em; text-transform: uppercase; }
+   .splash-question { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; }
+   .splash-buttons { display: flex; gap: 16px; }
+   .splash .btn { border: none; font: inherit; font-weight: 600; cursor: pointer; min-width: 140px; }
+   body.splash-open { overflow: hidden; }
+
+   /* Wait with the hero animation until a language is chosen */
+   body.splash-open .hero-content h1,
+   body.splash-open .hero-content p,
+   body.splash-open .hero-content .btn { animation: none; }
+
+   /* LANGUAGE SWITCH (corner button) */
+   .lang-switch {
+     position: fixed;
+     right: 20px;
+     bottom: 20px;
+     z-index: 50;
+     background: rgba(5, 5, 5, 0.6);
+     backdrop-filter: blur(10px);
+     -webkit-backdrop-filter: blur(10px);
+     border: 1px solid rgba(255, 255, 255, 0.4);
+     color: #ffffff;
+     font: inherit;
+     font-size: 0.8rem;
+     letter-spacing: 0.14em;
+     padding: 8px 14px;
+     border-radius: 999px;
+     cursor: pointer;
+     transition: border-color 0.2s ease;
+   }
+   .lang-switch:hover { border-color: #ffffff; }
+   body.splash-open .lang-switch { display: none; }

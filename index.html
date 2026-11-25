@@ -9,7 +9,21 @@
   <link rel="stylesheet" href="style.css" />
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
-<body>
+<body class="splash-open">
+
+  <!-- LANGUAGE START PAGE -->
+  <div class="splash" id="splash">
+    <p class="splash-logo">V Creations</p>
+    <p class="splash-question">Choose language · Velg språk</p>
+    <div class="splash-buttons">
+      <button class="btn" data-choose="en">English</button>
+      <button class="btn" data-choose="no">Norsk</button>
+    </div>
+  </div>
+
+  <!-- LANGUAGE SWITCH (small button in the corner) -->
+  <button class="lang-switch" id="langSwitch">NO</button>
+
 
   <!-- HEADER -->
   <header class="site-header">
@@ -128,8 +142,8 @@
            <div class="testimonial-card">
      <div class="testimonial-client">
        <div class="client-info">
-         <h3>Company Name</h3>
-         <p>Client / Company representative</p>
+         <h3>Dizon Barbershop</h3>
+         <p>Jeffrey Dizon</p>
        </div>
      </div>
 
@@ -176,5 +190,29 @@
      }, { threshold: 0.15 });
      items.forEach(el => observer.observe(el));
    </script>
+        // LANGUAGE: start page + switch
+     const splash = document.getElementById('splash');
+     const langSwitch = document.getElementById('langSwitch');
+
+     function setLanguage(lang) {
+       document.querySelectorAll('[data-no]').forEach(el => {
+         if (!el.dataset.en) el.dataset.en = el.textContent.trim();
+         el.textContent = (lang === 'no') ? el.dataset.no : el.dataset.en;
+       });
+       document.documentElement.lang = (lang === 'no') ? 'no' : 'en';
+       langSwitch.textContent = (lang === 'no') ? 'EN' : 'NO';
+     }
+
+     document.querySelectorAll('[data-choose]').forEach(button => {
+       button.addEventListener('click', () => {
+         setLanguage(button.dataset.choose);
+         splash.classList.add('hidden');
+         document.body.classList.remove('splash-open');
+       });
+     });
+
+     langSwitch.addEventListener('click', () => {
+       setLanguage(document.documentElement.lang === 'no' ? 'en' : 'no');
+     });
 </body>
 </html>
