@@ -29,10 +29,10 @@
   <header class="site-header">
     <a class="logo" href="#top">V Creations</a>
     <nav>
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#work" data-no="Prosjekter">Work</a>
+      <a href="#services" data-no="Tjenester">Services</a>
+      <a href="#about" data-no="Om">About</a>
+      <a href="#contact" data-no="Kontakt">Contact</a>
     </nav>
   </header>
 
@@ -54,18 +54,18 @@
       <div class="hero-overlay"></div>
 
       <div class="hero-content">
-        <h1>Made to be seen</h1>
-        <p>Stories in Motion</p>
-        <a class="btn" href="#contact">Let's talk</a>
+        <h1 data-no="Laget for å bli sett">Made to be seen</h1>
+        <p data-no="Historier i bevegelse">Stories in Motion</p>
+        <a class="btn" href="#contact" data-no="Ta Kontakt">Let's talk</a>
       </div>
 
-      <div class="scroll-hint">Scroll to see more ↓</div>
+      <div class="scroll-hint" data-no="Scroll for å se mer ↓">Scroll to see more ↓</div>
     </section>
 
     <!-- INTRO -->
     <section class="section narrow" id="about">
-      <h2>The first seconds decide everything</h2>
-      <p>
+      <h2 data-no="De første sekundene avgjør alt">The first seconds decide everything</h2>
+      <p data-no="Jeg heter Vincent, videograf og fotograf basert i Oslo. Jeg lager video og foto for merkevarer, arrangementer og mennesker. Laget for å bli sett...">
         I'm Vincent, a videographer and photographer based in Oslo.
         I make videos and photos for brands, events and people.
         Made to be seen...
@@ -74,58 +74,58 @@
 
     <!-- WORK / PORTFOLIO GRID -->
     <section class="section" id="work">
-      <h2>Selected work</h2>
+      <h2 data-no="Utvalgte prosjekter">Selected work</h2>
       <div class="grid">
         <article class="card">
              <div class="thumb">
      <video src="assets/project1.mp4" autoplay muted loop playsinline></video>
    </div>
-          <h3>Food Brand</h3>
-          <p>A marketing video that tells a story behind the brand.</p>
+          <h3 data-no="Matmerke">Food Brand</h3>
+          <p data-no="En markedsføringsvideo som forteller historien bak merkevaren.">A marketing video that tells a story behind the brand.</p>
         </article>
         <article class="card">
              <div class="thumb">
      <video src="assets/project2.mp4" autoplay muted loop playsinline></video>
    </div>
-          <h3>School Project</h3>
-          <p>Made a "marketing" video for a clothing brand.</p>
+          <h3 data-no="Skoleprosjekt">School Project</h3>
+          <p data-no="Laget en «markedsføringsvideo» for et klesmerke.">Made a "marketing" video for a clothing brand.</p>
         </article>
         <article class="card">
              <div class="thumb">
      <video src="assets/project3.mp4" autoplay muted loop playsinline></video>
    </div>
-          <h3>Project three</h3>
-          <p>Short description of the project and what you did.</p>
+          <h3 data-no="Prosjekt tre">Project three</h3>
+          <p data-no="Kort beskrivelse av prosjektet og hva du gjorde.">Short description of the project and what you did.</p>
         </article>
       </div>
     </section>
 
     <!-- SERVICES / HOW I WORK -->
     <section class="section" id="services">
-      <h2>How I work</h2>
+      <h2 data-no="Slik jobber jeg">How I work</h2>
       <div class="grid">
         <article class="card">
           <span class="step">01</span>
-          <h3>Concept</h3>
-          <p>Find the angle and the hook before the camera comes out.</p>
+          <h3 data-no="Konsept">Concept</h3>
+          <p data-no="Finner vinkelen og kroken før kameraet kommer frem.">Find the angle and the hook before the camera comes out.</p>
         </article>
         <article class="card">
           <span class="step">02</span>
-          <h3>Shoot</h3>
-          <p>Film several ideas in one session, with extra material for variations.</p>
+          <h3 data-no="Opptak">Shoot</h3>
+          <p data-no="Filmer flere ideer i én økt, med ekstra materiale til varianter.">Film several ideas in one session, with extra material for variations.</p>
         </article>
         <article class="card">
           <span class="step">03</span>
-          <h3>Edit &amp; deliver</h3>
-          <p>Cut in the right formats, ready to publish.</p>
+          <h3 data-no="Klipp og levering">Edit &amp; deliver</h3>
+          <p data-no="Klippet i riktige formater, klart til publisering.">Cut in the right formats, ready to publish.</p>
         </article>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section cta" id="contact">
-      <h2>Small enough to care. Big enough to deliver.</h2>
-      <a class="btn" href="mailto:Vini2Dizon@gmail.com">Get in touch</a>
+      <h2 data-no="Liten nok til å bry seg. Stor nok til å levere.">Small enough to care. Big enough to deliver.</h2>
+      <a class="btn" href="mailto:Vini2Dizon@gmail.com" data-no="Ta Kontakt">Get in touch</a>
     </section>
 
   </main>
@@ -133,11 +133,9 @@
 
     <!-- TESTIMONIALS -->
     <section class="section testimonials" id="testimonials">
-      <p class="eyebrow">CLIENT FEEDBACK</p>
-      <h2>Good work. Real relationships.</h2>
-      <p class="testimonials-intro">
-        A few words from the people I've had the pleasure of working with.
-      </p>
+      <p class="eyebrow" data-no="KUNDETILBAKEMELDINGER">CLIENT FEEDBACK</p>
+      <h2 data-no="Godt arbeid. Ekte relasjoner.">Good work. Real relationships.</h2>
+      <p class="testimonials-intro" data-no="Noen ord fra folk jeg har hatt gleden av å jobbe med.">
 
            <div class="testimonial-card">
      <div class="testimonial-client">
@@ -188,8 +186,7 @@
          }
        });
      }, { threshold: 0.15 });
-     items.forEach(el => observer.observe(el));
-   </script>
+        items.forEach(el => observer.observe(el));
         // LANGUAGE: start page + switch
      const splash = document.getElementById('splash');
      const langSwitch = document.getElementById('langSwitch');
@@ -214,5 +211,6 @@
      langSwitch.addEventListener('click', () => {
        setLanguage(document.documentElement.lang === 'no' ? 'en' : 'no');
      });
+        </script>
 </body>
 </html>
