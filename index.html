@@ -34,6 +34,10 @@
       <a href="#about" data-no="Om">About</a>
       <a href="#contact" data-no="Kontakt">Contact</a>
     </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
   <main id="top">
@@ -152,7 +156,7 @@
      </blockquote>
 
      <p class="testimonial-author">
-       — Client Name, Job Title
+       — Jeffrey Dizon, Frisør/Barber
      </p>
    </div>
    </section>
@@ -169,6 +173,17 @@
   </footer>
 
      <script>
+          // MOBILE MENU
+     const menuToggle = document.getElementById('menuToggle');
+     menuToggle.addEventListener('click', () => {
+       document.body.classList.toggle('menu-open');
+     });
+     document.querySelectorAll('.site-header nav a').forEach(link => {
+       link.addEventListener('click', () => {
+         document.body.classList.remove('menu-open');
+       });
+     });
+     
      // Header turns dark when you scroll
      const header = document.querySelector('.site-header');
      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
@@ -202,9 +217,9 @@
 
      document.querySelectorAll('[data-choose]').forEach(button => {
        button.addEventListener('click', () => {
-         setLanguage(button.dataset.choose);
          splash.classList.add('hidden');
          document.body.classList.remove('splash-open');
+         setLanguage(button.dataset.choose);
        });
      });
 
