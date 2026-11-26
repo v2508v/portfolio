@@ -12,6 +12,9 @@
 <body class="splash-open">
 
   <!-- LANGUAGE START PAGE -->
+     <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
   <div class="splash" id="splash">
     <p class="splash-logo">V Creations</p>
     <p class="splash-question">Choose language · Velg språk</p>
@@ -64,6 +67,17 @@
       </div>
 
       <div class="scroll-hint" data-no="Scroll for å se mer ↓">Scroll to see more ↓</div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section class="clients">
+      <p class="clients-label" data-no="Har jobbet med">Worked with</p>
+      <div class="marquee">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>Komplett</span>
+          <span>Den Norske Opera &amp; Ballett</span>
+        </div>
+      </div>
     </section>
 
     <!-- INTRO -->
@@ -173,6 +187,48 @@
   </footer>
 
      <script>
+
+     // CUSTOM CURSOR (only on computers with a mouse)
+     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+       const root = document.documentElement;
+       const dot = document.querySelector('.cursor-dot');
+       const ring = document.querySelector('.cursor-ring');
+       let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+       root.classList.add('has-cursor');
+
+       window.addEventListener('mousemove', e => {
+         mouseX = e.clientX;
+         mouseY = e.clientY;
+         dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+         root.classList.add('cursor-visible');
+       });
+
+       function moveRing() {
+         ringX += (mouseX - ringX) * 0.15;
+         ringY += (mouseY - ringY) * 0.15;
+         ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+         requestAnimationFrame(moveRing);
+       }
+       moveRing();
+
+       document.addEventListener('mouseover', e => {
+         root.classList.toggle('cursor-hover', !!e.target.closest('a, button'));
+         root.classList.toggle('cursor-video', !!e.target.closest('video'));
+       });
+       document.addEventListener('mousedown', () => root.classList.add('cursor-down'));
+       document.addEventListener('mouseup', () => root.classList.remove('cursor-down'));
+       root.addEventListener('mouseleave', () => root.classList.remove('cursor-visible'));
+     }
+
+     // CLIENTS: repeat the names so the strip never runs out
+     const track = document.getElementById('marqueeTrack');
+     const names = track.innerHTML;
+     for (let i = 0; i < 10 && track.scrollWidth < window.innerWidth * 1.5; i++) {
+       track.innerHTML += names;
+     }
+     track.innerHTML += track.innerHTML;
+
           // MOBILE MENU
      const menuToggle = document.getElementById('menuToggle');
      menuToggle.addEventListener('click', () => {
@@ -183,7 +239,7 @@
          document.body.classList.remove('menu-open');
        });
      });
-     
+
      // Header turns dark when you scroll
      const header = document.querySelector('.site-header');
      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);

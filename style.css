@@ -486,3 +486,85 @@ a { color: inherit; text-decoration: none; }
      body.menu-open .menu-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
      body.menu-open { overflow: hidden; }
    }
+
+      /* CLIENTS STRIP */
+   .clients {
+     padding: 40px 0;
+     border-bottom: 1px solid var(--line);
+     text-align: center;
+     overflow: hidden;
+   }
+   .clients-label {
+     color: var(--muted);
+     font-size: 0.75rem;
+     letter-spacing: 0.3em;
+     text-transform: uppercase;
+     margin-bottom: 20px;
+   }
+   .marquee {
+     overflow: hidden;
+     -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+     mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+   }
+   .marquee-track {
+     display: flex;
+     width: max-content;
+     animation: marquee 30s linear infinite;
+   }
+   .marquee-track span {
+     padding: 0 40px;
+     font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+     font-weight: 300;
+     letter-spacing: 0.2em;
+     text-transform: uppercase;
+     white-space: nowrap;
+     color: #d0d0d0;
+   }
+   .marquee-track span::after {
+     content: "✦";
+     font-size: 0.6em;
+     color: #555555;
+     margin-left: 80px;
+     vertical-align: middle;
+   }
+   .marquee:hover .marquee-track { animation-play-state: paused; }
+   @keyframes marquee {
+     from { transform: translateX(0); }
+     to   { transform: translateX(-50%); }
+   }
+
+      /* CUSTOM CURSOR */
+   .has-cursor, .has-cursor * { cursor: none !important; }
+
+   .cursor-dot,
+   .cursor-ring {
+     position: fixed;
+     top: 0;
+     left: 0;
+     z-index: 9999;
+     pointer-events: none;
+     border-radius: 50%;
+     mix-blend-mode: difference;
+     opacity: 0;
+   }
+   .cursor-dot {
+     width: 6px;
+     height: 6px;
+     background: #ffffff;
+     transition: opacity 0.3s ease;
+   }
+   .cursor-ring {
+     width: 36px;
+     height: 36px;
+     border: 1px solid #ffffff;
+     transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+   }
+   .cursor-visible .cursor-dot,
+   .cursor-visible .cursor-ring { opacity: 1; }
+
+   .cursor-hover .cursor-dot { opacity: 0; }
+   .cursor-hover .cursor-ring { width: 64px; height: 64px; background: #ffffff; }
+
+   .cursor-video .cursor-ring { width: 96px; height: 96px; }
+
+   .cursor-down .cursor-ring { width: 24px; height: 24px; }
